@@ -1,0 +1,145 @@
+/* 색과 간격. 바탕색(--board)은 js/config.js의 값으로 바뀝니다. */
+:root {
+  --board: #17452f;
+  --on-board: #f7f4e8;
+  --card: #f8f3e3;
+  --ink: #22302a;
+  --ink-soft: #55625b;
+  --hole-gap: 32px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background-color: var(--board);
+  color: var(--on-board);
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* 구멍 뚫린 공구판 */
+.board {
+  min-height: 100vh;
+  padding-bottom: 64px;
+  background-image: radial-gradient(circle,
+    rgb(0 0 0 / .55) 0 3.5px, rgb(255 255 255 / .16) 4.2px 4.8px, transparent 5.5px);
+  background-size: var(--hole-gap) var(--hole-gap);
+  background-position: center top;
+}
+
+/* 폭을 구멍 간격에 맞춰 두어 고리가 구멍 위에 놓입니다. */
+.top, main { width: 256px; margin-inline: auto; }
+@media (min-width: 352px) { .top, main { width: 320px; } }
+@media (min-width: 640px) { .top, main { width: 576px; } }
+@media (min-width: 960px) { .top, main { width: 896px; } }
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-block: 40px 24px;
+}
+
+h1 {
+  margin: 0;
+  padding-right: 12px;
+  background: var(--board); /* 글자 뒤의 구멍을 가립니다 */
+  font-size: clamp(1.75rem, 1.3rem + 2vw, 2.75rem);
+  line-height: 1.25;
+  letter-spacing: -.03em;
+}
+
+.name-tag {
+  margin: 0;
+  padding: 8px 16px;
+  border-radius: 4px;
+  background: #f2c94c;
+  color: var(--ink);
+  font-weight: 700;
+  box-shadow: 0 2px 4px rgb(0 0 0 / .35);
+}
+
+.heading { display: flex; align-items: flex-end; padding-top: 24px; }
+
+h2 {
+  margin: 0;
+  padding: 6px 16px;
+  border-radius: 3px;
+  background: #15191a;
+  color: #fff;
+  font-size: 1.125rem;
+  line-height: 1.4;
+  box-shadow: 0 2px 4px rgb(0 0 0 / .35);
+}
+
+.tools {
+  display: grid;
+  grid-template-columns: 100%;
+  gap: 48px 64px;
+  margin: 0;
+  padding: 16px 0 0;
+  list-style: none;
+}
+@media (min-width: 640px) { .tools { grid-template-columns: repeat(auto-fill, 256px); } }
+
+.peg { position: relative; display: flex; padding-top: 16px; }
+
+/* 구멍에서 나와 카드를 잡고 있는 쇠고리 두 개 */
+.peg::before, .peg::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -4px;
+  width: 8px;
+  height: 38px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #8d9698, #f4f6f6 45%, #7c8587);
+  box-shadow: 1px 3px 3px rgb(0 0 0 / .4);
+  pointer-events: none;
+}
+.peg::before { left: 28px; }
+.peg::after { right: 28px; }
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 128px;
+  padding: 36px 20px 20px;
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--ink);
+  text-decoration: none;
+  box-shadow: 0 8px 14px rgb(0 0 0 / .38);
+  transform-origin: 50% 0;
+  transition: transform .18s ease-out, box-shadow .18s ease-out;
+}
+
+a.card:hover { transform: translateY(3px); box-shadow: 0 4px 8px rgb(0 0 0 / .4); }
+a.card:active { transform: translateY(5px); }
+a.card:focus-visible { outline: 4px solid #f2c94c; outline-offset: 3px; }
+
+.icon { flex: none; font-size: 2.25rem; line-height: 1; }
+.words { display: grid; justify-items: start; gap: 4px; min-width: 0; }
+.words strong { font-size: 1.1875rem; line-height: 1.35; letter-spacing: -.02em; }
+.desc { color: var(--ink-soft); font-size: .9375rem; line-height: 1.45; }
+
+.card-waiting { background: #dcdccb; }
+.waiting {
+  margin-top: 4px;
+  padding: 2px 10px;
+  border-radius: 3px;
+  background: var(--ink);
+  color: #fff;
+  font-size: .8125rem;
+  font-weight: 700;
+}
+
+.notice { padding: 20px; border-radius: 8px; background: var(--card); color: var(--ink); line-height: 1.6; }
+
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } }
