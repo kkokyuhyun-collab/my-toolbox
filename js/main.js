@@ -1,4 +1,5 @@
 // js/config.js의 내용을 읽어 첫 화면을 그립니다. 평소에는 고칠 필요가 없습니다.
+// 도구는 로그인한 뒤에 js/login.js가 showTools()를 불러야 그려집니다.
 (function () {
   const HOLE_GAP = 32; // css/style.css의 --hole-gap과 같은 값
   const groupsBox = document.getElementById("groups");
@@ -11,6 +12,7 @@
   }
 
   if (typeof CONFIG === "undefined") {
+    groupsBox.hidden = false;
     groupsBox.append(make("p", "notice",
       "설정 파일(js/config.js)을 읽지 못했습니다. 따옴표나 쉼표가 빠지지 않았는지 확인해 주세요."));
     return;
@@ -55,7 +57,7 @@
     return item;
   }
 
-  CONFIG.toolGroups.forEach(function (group) {
+  function makeGroup(group) {
     const section = make("section");
     const heading = make("div", "heading");
     heading.dataset.snap = "";
@@ -63,8 +65,8 @@
     const list = make("ul", "tools");
     list.append(...group.tools.map(makeCard));
     section.append(heading, list);
-    groupsBox.append(section);
-  });
+    return section;
+  }
 
   // 고리가 늘 구멍에 걸리도록 높이를 구멍 간격의 배수로 맞춥니다.
   function snapToHoles() {
@@ -82,4 +84,16 @@
   }
   snapToHoles();
   window.addEventListener("resize", snapToHoles);
+
+  window.showTools = function () {
+    groupsBox.replaceChildren(...CONFIG.toolGroups.map(makeGroup));
+    groupsBox.hidden = false;
+    snapToHoles();
+  };
+
+  window.hideTools = function () {
+    groupsBox.replaceChildren();
+    groupsBox.hidden = true;
+    snapToHoles();
+  };
 })();

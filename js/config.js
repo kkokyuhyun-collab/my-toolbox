@@ -13,6 +13,11 @@ const CONFIG = {
   // 바탕색
   backgroundColor: "#1e3a5f",
 
+  // 로그인에 쓰는 Supabase 프로젝트 주소와 공개 키
+  // 공개 키(sb_publishable_...)만 적습니다. 비밀 키(sb_secret_...)는 절대 적지 마세요.
+  supabaseUrl: "https://gsdmajjsljurxbksfbtu.supabase.co",
+  supabaseKey: "sb_publishable_zrNWDC24L57IC79dJgeCmw_uV1-aAp9",
+
   // 도구 목록
   //   name: 도구 이름   desc: 짧은 설명   icon: 그림 문자   url: 열 주소
   //   ready: false 를 적으면 "준비 중"으로 보이고 눌리지 않습니다.

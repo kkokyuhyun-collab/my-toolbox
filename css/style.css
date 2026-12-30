@@ -9,6 +9,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 
 body {
   margin: 0;
@@ -61,6 +62,62 @@ h1 {
   color: var(--ink);
   font-weight: 700;
   box-shadow: 0 2px 4px rgb(0 0 0 / .35);
+}
+
+.member-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+
+.logout {
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 4px;
+  background: #15191a;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgb(0 0 0 / .35);
+}
+
+/* 로그인 창 */
+.login {
+  display: grid;
+  gap: 8px;
+  max-width: 384px;
+  margin: 24px auto 0;
+  padding: 28px 24px;
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 8px 14px rgb(0 0 0 / .38);
+}
+.login h2 { justify-self: start; margin-bottom: 8px; }
+.login label { font-weight: 700; }
+.login input {
+  width: 100%;
+  min-height: 44px;
+  margin-bottom: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--ink-soft);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+.login button {
+  min-height: 48px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--ink);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.login-message { margin: 0; color: #a3201a; font-weight: 700; line-height: 1.5; }
+.login-message:empty { display: none; }
+.login button:disabled, .logout:disabled { opacity: .6; cursor: default; }
+.login input:focus-visible, .login button:focus-visible, .logout:focus-visible {
+  outline: 4px solid #f2c94c;
+  outline-offset: 2px;
 }
 
 .heading { display: flex; align-items: flex-end; padding-top: 24px; }

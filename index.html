@@ -10,11 +10,28 @@
   <div class="board">
     <header class="top" data-snap>
       <h1 id="app-name"></h1>
-      <p id="teacher-name" class="name-tag" hidden></p>
+      <div id="member-bar" class="member-bar" hidden>
+        <p id="teacher-name" class="name-tag" hidden></p>
+        <button id="logout" class="logout" type="button">로그아웃</button>
+      </div>
     </header>
-    <main id="groups"></main>
+    <main>
+      <p id="page-message" class="notice" role="alert" hidden></p>
+      <form id="login" class="login" method="post" hidden>
+        <h2>로그인</h2>
+        <label for="email">이메일</label>
+        <input id="email" name="email" type="email" autocomplete="username" required>
+        <label for="password">비밀번호</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <p id="login-message" class="login-message" role="alert"></p>
+        <button id="login-button" type="submit">로그인</button>
+      </form>
+      <div id="groups" hidden></div>
+    </main>
   </div>
   <script src="js/config.js"></script>
+  <script src="lib/supabase.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/login.js"></script>
 </body>
 </html>
