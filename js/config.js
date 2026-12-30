@@ -11,7 +11,7 @@ const CONFIG = {
   teacherName: "김하늘 선생님",
 
   // 바탕색
-  backgroundColor: "#17452f",
+  backgroundColor: "#1e3a5f",
 
   // 도구 목록
   //   name: 도구 이름   desc: 짧은 설명   icon: 그림 문자   url: 열 주소
