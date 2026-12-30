@@ -1,0 +1,86 @@
+/* 담벼락 두 화면(wall.html, w.html)에서만 쓰는 모양. 색은 css/style.css를 따릅니다. */
+.wall-page .top, .wall-page main { width: min(100% - 32px, 1344px); }
+.wall-page .wall-view, .list-view { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: start; }
+@media (min-width: 800px) {
+  .wall-page .wall-view, .list-view { grid-template-columns: 288px minmax(0, 1fr); }
+}
+
+.nav-link {
+  padding: 8px 16px;
+  border-radius: 4px;
+  background: #15191a;
+  color: #fff;
+  text-decoration: none;
+  box-shadow: 0 2px 4px rgb(0 0 0 / .35);
+}
+.nav-link:focus-visible, .wall-link:focus-visible, .student-link:focus-visible, .wall-form textarea:focus-visible {
+  outline: 4px solid #f2c94c;
+  outline-offset: 2px;
+}
+
+/* 입력 칸 */
+.wall-form { width: 100%; max-width: none; margin: 0; }
+.wall-form textarea {
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--ink-soft);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  line-height: 1.5;
+  resize: vertical;
+}
+.done-message { margin: 0; color: #1d6b3c; font-weight: 700; line-height: 1.5; }
+.done-message:empty { display: none; }
+
+/* 내 담벼락 목록 */
+.section-title { width: fit-content; margin-bottom: 16px; }
+.walls, .posts { margin: 0; padding: 0; list-style: none; }
+.walls { display: grid; gap: 12px; }
+.wall-link {
+  display: grid;
+  gap: 4px;
+  padding: 16px 20px;
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--ink);
+  text-decoration: none;
+  box-shadow: 0 4px 8px rgb(0 0 0 / .35);
+}
+.wall-link:hover { background: #fff; }
+.wall-link strong { font-size: 1.1875rem; }
+
+/* 학생이 들어오는 곳 */
+.entry {
+  display: grid;
+  gap: 16px;
+  padding: 20px;
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 8px 14px rgb(0 0 0 / .38);
+}
+.entry h2 { justify-self: start; }
+.qr { max-width: 288px; }
+.qr svg { display: block; width: 100%; height: auto; }
+.student-link { color: var(--ink); font-size: 1.125rem; font-weight: 700; line-height: 1.5; word-break: break-all; }
+
+/* 글 카드 */
+.question {
+  margin: 0 0 16px;
+  padding: 16px 20px;
+  border-radius: 8px;
+  background: #f2c94c;
+  color: var(--ink);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+.status { width: fit-content; margin: 0 0 16px; padding: 4px 12px; border-radius: 3px; background: #15191a; color: #fff; }
+.posts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 16px; align-items: start; }
+.post { padding: 16px 20px; border-radius: 8px; background: var(--card); color: var(--ink); box-shadow: 0 4px 8px rgb(0 0 0 / .35); }
+.post strong { color: var(--ink-soft); }
+.post p { margin: 6px 0 0; font-size: 1.125rem; line-height: 1.6; white-space: pre-wrap; }

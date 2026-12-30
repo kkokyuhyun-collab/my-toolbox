@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>담벼락</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/wall.css">
+</head>
+<body class="wall-page">
+  <div class="board">
+    <header class="top">
+      <h1 id="wall-title">담벼락</h1>
+      <nav class="member-bar">
+        <a id="to-list" class="nav-link" href="wall.html" hidden>담벼락 목록</a>
+        <a class="nav-link" href="index.html">도구함</a>
+      </nav>
+    </header>
+    <main>
+      <p id="page-message" class="notice" role="alert" hidden></p>
+
+      <!-- 담벼락 만들기와 목록 -->
+      <div id="list-view" class="list-view" hidden>
+        <form id="new-wall" class="login wall-form">
+          <h2>새 담벼락</h2>
+          <label for="title">제목</label>
+          <input id="title" maxlength="60" autocomplete="off" required>
+          <label for="question">질문이나 안내 (안 적어도 됩니다)</label>
+          <textarea id="question" rows="3" maxlength="200"></textarea>
+          <p id="new-message" class="login-message" role="alert"></p>
+          <button id="new-button" type="submit">담벼락 만들기</button>
+        </form>
+        <section>
+          <h2 class="section-title">내 담벼락</h2>
+          <p id="no-walls" class="notice" hidden>아직 만든 담벼락이 없습니다.</p>
+          <ul id="walls" class="walls"></ul>
+        </section>
+      </div>
+
+      <!-- 담벼락 하나 -->
+      <div id="wall-view" class="wall-view" hidden>
+        <aside class="entry">
+          <h2>들어오는 곳</h2>
+          <div id="qr" class="qr" role="img" aria-label="학생 화면 주소가 담긴 QR 코드"></div>
+          <a id="student-link" class="student-link" target="_blank" rel="noopener"></a>
+          <p id="local-warning" class="login-message" hidden>지금은 이 컴퓨터에서만 열리는 주소입니다. 학생이 들어오려면 인터넷에 올린 도구함에서 담벼락을 열어 주세요.</p>
+        </aside>
+        <section>
+          <p id="wall-question" class="question" hidden></p>
+          <p id="wall-status" class="status" role="status"></p>
+          <ul id="posts" class="posts"></ul>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="js/config.js"></script>
+  <script src="lib/supabase.js"></script>
+  <script src="lib/qrcode.js"></script>
+  <script src="js/wall-common.js"></script>
+  <script src="js/wall.js"></script>
+</body>
+</html>

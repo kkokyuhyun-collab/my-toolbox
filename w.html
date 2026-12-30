@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>담벼락</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/wall.css">
+</head>
+<body class="wall-page">
+  <div class="board">
+    <header class="top">
+      <h1 id="wall-title">담벼락</h1>
+    </header>
+    <main>
+      <p id="page-message" class="notice" role="alert">담벼락을 여는 중입니다…</p>
+      <div id="wall-view" class="wall-view" hidden>
+        <div>
+          <form id="new-post" class="login wall-form" hidden>
+            <label for="nickname">별명</label>
+            <input id="nickname" maxlength="12" autocomplete="off" required>
+            <label for="body">글</label>
+            <textarea id="body" rows="5" maxlength="500" required></textarea>
+            <p id="post-error" class="login-message" role="alert"></p>
+            <p id="post-done" class="done-message" role="status"></p>
+            <button id="post-button" type="submit">올리기</button>
+          </form>
+          <p id="closed" class="notice" hidden>지금은 글을 받지 않는 담벼락입니다. 올라온 글은 볼 수 있습니다.</p>
+        </div>
+        <section>
+          <p id="wall-question" class="question" hidden></p>
+          <p id="wall-status" class="status" role="status"></p>
+          <ul id="posts" class="posts"></ul>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="js/config.js"></script>
+  <script src="lib/supabase.js"></script>
+  <script src="js/wall-common.js"></script>
+  <script src="js/w.js"></script>
+</body>
+</html>
