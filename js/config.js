@@ -27,6 +27,7 @@ const CONFIG = {
       name: "수업",
       tools: [
         { name: "담벼락", desc: "학생들의 생각을 모아 붙이는 곳", icon: "📌", url: "wall.html" },
+        { name: "수업용 타이머", desc: "남은 시간을 크게 보여 주는 곳", icon: "⏱️", url: "timer.html" },
       ],
     },
     {

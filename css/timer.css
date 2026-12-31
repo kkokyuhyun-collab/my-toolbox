@@ -1,0 +1,100 @@
+/* 타이머 화면(timer.html)에서만 쓰는 모양. 색은 css/style.css를 따릅니다. */
+.timer-page .board { padding-bottom: 24px; }
+.timer-page .top, .timer-page main { width: min(100% - 32px, 1600px); }
+.timer-page .top { padding-block: 20px 16px; }
+
+.nav-link {
+  padding: 8px 16px;
+  border-radius: 4px;
+  background: #15191a;
+  color: #fff;
+  text-decoration: none;
+  box-shadow: 0 2px 4px rgb(0 0 0 / .35);
+}
+
+/* 남은 시간. 화면의 폭과 높이 가운데 좁은 쪽에 맞춰 커집니다. */
+.clock {
+  padding: 16px 8px;
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--ink);
+  text-align: center;
+  box-shadow: 0 8px 14px rgb(0 0 0 / .38);
+}
+.time {
+  margin: 0;
+  font-size: min(31vw, 50vh);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -.02em;
+  white-space: nowrap;
+}
+.state { min-height: 1.4em; margin: 0; font-size: clamp(1.25rem, 4vh, 2.5rem); font-weight: 700; line-height: 1.4; }
+
+/* 끝났을 때 */
+.timer-page.done { --board: #b3201a; --on-board: #fff; }
+.timer-page.done .clock { background: #f2c94c; }
+
+/* 단추 */
+.controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 16px 0 0; }
+.controls button {
+  min-height: 52px;
+  padding: 8px 24px;
+  border: 0;
+  border-radius: 4px;
+  background: #15191a;
+  color: #fff;
+  font: inherit;
+  font-size: 1.25rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgb(0 0 0 / .35);
+}
+.controls .main-button { background: #f2c94c; color: var(--ink); }
+.controls button:disabled { opacity: .5; cursor: default; }
+.controls button:focus-visible, .custom input:focus-visible, .timer-page .nav-link:focus-visible {
+  outline: 4px solid #f2c94c;
+  outline-offset: 2px;
+}
+.controls .main-button:focus-visible, .done :focus-visible { outline-color: #fff; }
+
+/* 시간 맞추기 */
+.settings { min-width: 0; padding: 0; border: 0; }
+.settings > button { background: var(--card); color: var(--ink); }
+.custom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 4px 4px 12px;
+  border-radius: 4px;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.custom input {
+  width: 72px;
+  min-height: 44px;
+  padding: 4px 8px;
+  border: 1px solid var(--ink-soft);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  text-align: right;
+}
+.custom button { min-height: 44px; padding: 4px 16px; box-shadow: none; }
+.custom-message {
+  width: fit-content;
+  margin: 12px auto 0;
+  padding: 8px 16px;
+  border-radius: 4px;
+  background: var(--card);
+  color: #a3201a;
+  font-weight: 700;
+}
+.custom-message:empty { display: none; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
