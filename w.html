@@ -20,7 +20,14 @@
             <label for="nickname">별명</label>
             <input id="nickname" maxlength="12" autocomplete="off" required>
             <label for="body">글</label>
-            <textarea id="body" rows="5" maxlength="500" required></textarea>
+            <textarea id="body" rows="5" maxlength="500"></textarea>
+            <label for="photo">사진 (안 올려도 됩니다)</label>
+            <p id="photo-rule" class="photo-rule">얼굴이나 이름, 전화번호가 보이는 사진은 올리지 마세요.</p>
+            <input id="photo" type="file" accept="image/*" aria-describedby="photo-rule">
+            <div id="photo-ready" class="photo-ready" hidden>
+              <img id="photo-preview" alt="올릴 사진 미리 보기">
+              <button id="photo-remove" type="button">사진 빼기</button>
+            </div>
             <p id="post-error" class="login-message" role="alert"></p>
             <p id="post-done" class="done-message" role="status"></p>
             <button id="post-button" type="submit">올리기</button>
@@ -38,6 +45,7 @@
   <script src="js/config.js"></script>
   <script src="lib/supabase.js"></script>
   <script src="js/wall-common.js"></script>
+  <script src="js/photo.js"></script>
   <script src="js/w.js"></script>
 </body>
 </html>

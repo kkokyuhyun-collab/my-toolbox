@@ -84,3 +84,39 @@
 .post { padding: 16px 20px; border-radius: 8px; background: var(--card); color: var(--ink); box-shadow: 0 4px 8px rgb(0 0 0 / .35); }
 .post strong { color: var(--ink-soft); }
 .post p { margin: 6px 0 0; font-size: 1.125rem; line-height: 1.6; white-space: pre-wrap; }
+
+/* 사진 */
+.photo-rule { margin: 0; line-height: 1.5; }
+.photo-ready { display: grid; gap: 8px; margin-bottom: 8px; }
+.photo-ready img { justify-self: start; max-width: 100%; max-height: 240px; border-radius: 4px; }
+.photo { display: block; width: 100%; margin-top: 8px; padding: 0; border: 0; border-radius: 4px; background: #dcdccb; cursor: zoom-in; }
+.photo img { display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: 4px; object-fit: cover; }
+.viewer { max-width: 96vw; max-height: 96vh; padding: 12px; border: 0; border-radius: 8px; background: var(--card); color: var(--ink); }
+.viewer::backdrop { background: rgb(0 0 0 / .75); }
+.viewer img { display: block; max-width: 100%; max-height: calc(96vh - 88px); margin: 0 auto 12px; cursor: zoom-out; }
+
+/* 교사 관리 */
+.side { display: grid; gap: 24px; }
+.manage p { margin: 0; line-height: 1.5; }
+.post-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.post-tools .login-message { width: 100%; margin: 0; font-size: 1rem; }
+.manage button, .post-tools button, .viewer button {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--ink);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.viewer button { display: block; margin: 0 auto; }
+.manage .danger, .post-tools .danger { background: #a3201a; }
+.manage button:disabled, .post-tools button:disabled { opacity: .6; cursor: default; }
+.manage button:focus-visible, .post-tools button:focus-visible, .viewer button:focus-visible, .photo:focus-visible {
+  outline: 4px solid #f2c94c;
+  outline-offset: 2px;
+}
+.post-hidden { background: #dcdccb; }
+.post-hidden > strong::after { content: " · 숨긴 글"; color: #a3201a; }

@@ -39,12 +39,23 @@
 
       <!-- 담벼락 하나 -->
       <div id="wall-view" class="wall-view" hidden>
+        <div class="side">
         <aside class="entry">
           <h2>들어오는 곳</h2>
           <div id="qr" class="qr" role="img" aria-label="학생 화면 주소가 담긴 QR 코드"></div>
           <a id="student-link" class="student-link" target="_blank" rel="noopener"></a>
           <p id="local-warning" class="login-message" hidden>지금은 이 컴퓨터에서만 열리는 주소입니다. 학생이 들어오려면 인터넷에 올린 도구함에서 담벼락을 열어 주세요.</p>
         </aside>
+        <section class="entry manage">
+          <h2>관리</h2>
+          <p id="open-state"></p>
+          <button id="open-button" type="button"></button>
+          <p id="approve-state"></p>
+          <button id="approve-button" type="button"></button>
+          <button id="delete-wall" class="danger" type="button">담벼락 지우기</button>
+          <p id="manage-message" class="login-message" role="alert"></p>
+        </section>
+        </div>
         <section>
           <p id="wall-question" class="question" hidden></p>
           <p id="wall-status" class="status" role="status"></p>

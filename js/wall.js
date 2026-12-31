@@ -89,7 +89,144 @@
       return;
     }
     drawEntry(data.code);
-    watch(client, data.code);
+    manageWall(data.code);
+  }
+
+  // 글과 설정을 관리합니다. 숨긴 글도 봐야 하므로 read_wall 대신 표를 직접 읽습니다.
+  function manageWall(code) {
+    const photos = client.storage.from("wall");
+    let wall;
+    const checkNow = watch(client, code, { read, onCard: addTools, onChange: drawSettings });
+
+    async function read(seen, signal) {
+      const { data, error } = await client.from("walls")
+        .select("id, version, title, question, is_open, approve")
+        .eq("code", code).abortSignal(signal).maybeSingle();
+      if (error) throw error;
+      if (!data || data.version === seen) return data;
+      const { data: posts, error: postsError } = await client.from("posts")
+        .select("id, nickname, body, photo, hidden")
+        .eq("wall_id", data.id).order("created_at").abortSignal(signal);
+      if (postsError) throw postsError;
+      return { ...data, posts };
+    }
+
+    // 단추를 잠그고 일을 한 뒤 화면을 새로 확인합니다. 실패하면 안내를 보여 줍니다.
+    async function run(buttons, message, failText, work) {
+      buttons.forEach((button) => { button.disabled = true; });
+      message.textContent = "";
+      try {
+        await work();
+      } catch (error) {
+        console.error(error);
+        message.textContent = failText;
+      }
+      buttons.forEach((button) => { button.disabled = false; });
+      checkNow();
+    }
+
+    // 이름이 prefix로 시작하는 사진을 모두 지웁니다. 비워 두면 담벼락 폴더 전체입니다.
+    // 권한이 없으면 저장소가 오류 없이 넘어가므로, 정말 없어졌는지 목록으로 확인합니다.
+    async function removePhotos(prefix) {
+      for (;;) {
+        const { data: files, error } = await photos.list(code, { limit: 100, search: prefix });
+        if (error) throw error;
+        if (!files.length) return;
+        const { data: removed, error: removeError } = await photos.remove(files.map((file) => code + "/" + file.name));
+        if (removeError) throw removeError;
+        if (!removed.length) throw new Error("사진 파일이 지워지지 않았습니다.");
+      }
+    }
+
+    // 글 카드 ---------------------------------------------------
+
+    function makeButton(text, className) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = text;
+      button.className = className;
+      return button;
+    }
+
+    function addTools(card, post) {
+      if (!card.querySelector(".post-tools")) {
+        const tools = document.createElement("div");
+        tools.className = "post-tools";
+        const hideButton = makeButton("", "hide-button");
+        const deleteButton = makeButton("지우기", "danger");
+        const message = document.createElement("p");
+        message.className = "login-message";
+        message.setAttribute("role", "alert");
+        tools.append(hideButton, deleteButton, message);
+        card.append(tools);
+        const buttons = [hideButton, deleteButton];
+
+        hideButton.addEventListener("click", () => {
+          const hidden = !card.classList.contains("post-hidden");
+          run(buttons, message, "바꾸지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.", async () => {
+            const { error } = await client.from("posts").update({ hidden }).eq("id", post.id);
+            if (error) throw error;
+          });
+        });
+
+        deleteButton.addEventListener("click", () => {
+          if (!confirm(post.nickname + "의 글을 지울까요?" + (post.photo ? " 사진도 함께 지워집니다." : "") + "\n지운 글은 되살릴 수 없습니다.")) return;
+          run(buttons, message, "다 지우지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.", async () => {
+            // 사진부터 지웁니다. 글이 먼저 없어지면 남은 사진을 찾을 수 없습니다.
+            if (post.photo) await removePhotos(post.photo);
+            const { error } = await client.from("posts").delete().eq("id", post.id);
+            if (error) throw error;
+          });
+        });
+      }
+      card.classList.toggle("post-hidden", post.hidden);
+      card.querySelector(".hide-button").textContent = post.hidden ? "보이기" : "숨기기";
+    }
+
+    // 담벼락 설정 -------------------------------------------------
+
+    function drawSettings(next) {
+      wall = next;
+      $("open-state").textContent = wall.is_open ? "지금 글을 받고 있습니다." : "글 받기를 멈췄습니다.";
+      $("open-button").textContent = wall.is_open ? "글 받기 멈추기" : "글 받기 다시 열기";
+      $("approve-state").textContent = wall.approve
+        ? "새 글은 숨긴 채로 들어옵니다. 글마다 ‘보이기’를 눌러야 학생에게 보입니다."
+        : "새 글이 학생에게 바로 보입니다. 숨긴 글은 그대로 숨겨 둡니다.";
+      $("approve-button").textContent = wall.approve ? "새 글 바로 보여 주기" : "내가 확인한 글만 보여 주기";
+    }
+
+    async function change(values) {
+      const { error } = await client.from("walls").update(values).eq("code", code);
+      if (error) throw error;
+      drawSettings({ ...wall, ...values });
+    }
+
+    const settingButtons = [$("open-button"), $("approve-button"), $("delete-wall")];
+    const changeFail = "바꾸지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.";
+    $("open-button").addEventListener("click", () =>
+      run(settingButtons, $("manage-message"), changeFail, () => change({ is_open: !wall.is_open })));
+    $("approve-button").addEventListener("click", () =>
+      run(settingButtons, $("manage-message"), changeFail, () => change({ approve: !wall.approve })));
+
+    $("delete-wall").addEventListener("click", () => {
+      if (!confirm("‘" + wall.title + "’ 담벼락을 통째로 지울까요?\n글과 사진이 모두 지워지고 되살릴 수 없습니다.")) return;
+      run(settingButtons, $("manage-message"), "다 지우지 못했습니다. 글 받기는 멈췄을 수 있습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.", async () => {
+        $("delete-wall").textContent = "지우는 중…";
+        try {
+          // 담벼락이 없어지면 사진을 지울 권한도 없어집니다.
+          // 그래서 새 사진을 막고, 폴더를 비운 다음, 담벼락을 맨 나중에 지웁니다.
+          await change({ is_open: false });
+          await removePhotos("");
+          await new Promise((resolve) => setTimeout(resolve, 3000)); // 막기 직전에 올리던 사진을 기다립니다.
+          await removePhotos("");
+          const { error } = await client.from("walls").delete().eq("code", code);
+          if (error) throw error;
+          location.replace("wall.html");
+        } finally {
+          $("delete-wall").textContent = "담벼락 지우기";
+        }
+      });
+    });
   }
 
   function drawEntry(code) {
